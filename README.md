@@ -2,6 +2,12 @@
 
 <img src="./public/assets/aistudio/logo-ucchristus2025_31fabb09.png" alt="UC CHRISTUS" width="280" />
 
+<br />
+
+[Ver sitio web](https://ucchristus-problema-3-phi.vercel.app/)
+
+</div>
+
 # EST-01 · Asistente de Tamizaje Clínico y Aviso al Médico
 
 **Desafío Técnico · Operaciones, Tecnología e IA (`AngelTroncoso/ucchristus-problema-3`)**
