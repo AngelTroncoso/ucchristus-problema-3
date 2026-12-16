@@ -69,7 +69,12 @@ export function App() {
       {/* Left Sidebar Navigation */}
       <aside className="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 shrink-0 flex flex-col justify-between">
         <div>
-          <div className="px-5 py-4 border-b border-slate-200">
+          <div className="px-5 pt-2.5 pb-4 border-b border-slate-200">
+            <img
+              src="/assets/aistudio/logo-ucchristus2025_31fabb09.png"
+              alt="UC CHRISTUS"
+              className="w-44 h-auto object-contain object-left mb-2"
+            />
             <div className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
               EST-01 · Preselección
             </div>
