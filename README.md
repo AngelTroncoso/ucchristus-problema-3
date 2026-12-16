@@ -6,7 +6,7 @@ Migración desde `Problema_3.ipynb` a aplicación web React + TypeScript ejecuta
 
 ## Métricas sobre Gold Standard (`etiquetas.csv`, n = 30)
 - **Asistente EST-01 (Reglas clínicas + negación)**: Exactitud **100 %**, Sensibilidad en candidatos **100 %**, **0 / 10** falsos negativos críticos (CA1).
-- **Regla simple (palabras clave)**: Exactitud **26,7 %**, Sensibilidad en candidatos **0 %**, **10 / 10** falsos negativos críticos por falta de análisis de negación y fechas.
+- **Regla simple (palabras clave)**: Exactitud **46,7 %** (14/30), Sensibilidad en candidatos **0 %**, **10 / 10** falsos negativos críticos por falta de análisis de negación y fechas.
 
 ## 3 errores explicados (CA7)
 1. **NOTA-003 (Falso negativo por negación)**: La regla simple detecta "insulina" y "estudio" en *"Sin insulina. No participa en otros estudios clínicos."* y descarta un candidato real.
