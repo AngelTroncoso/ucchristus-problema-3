@@ -48,6 +48,51 @@
          [ Decisión Humana · Médico Tratante & Equipo Científico ]
 ```
 
+<table>
+<thead>
+<tr>
+<th align="left">Ficha de Diseño, Casos Límite y Trazabilidad IA / Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+**1. Arquitectura elegida y modelo de priorización**
+- **Arquitectura elegida:** Pipeline determinista en dos capas desacopladas (`Escudo PII` → `Motor Clínico EST-01 + CIE-10 / DEIS N°231`) ejecutado 100 % en local (`$0 USD/nota`), replicado con paridad exacta entre el notebook Python (`Problema_3.ipynb`) y la aplicación web (`React + TypeScript + Vite`). Se descartó depender de LLMs externos en el cribado para garantizar **0 fugas de PII (CA3)**, **citas literales exactas (CA2)** y **reproducibilidad auditable**.
+- **Modelo de priorización (R4–R5):** Jerarquía estricta orientada a **cero falsos negativos críticos (`candidato → no_candidato`)**:
+  1. **Descarte explícito primero:** si alguna inclusión es `no_cumple` o alguna exclusión es `cumple` → `no_candidato`.
+  2. **Conservadurismo ante incertidumbre:** sin causal de descarte pero con al menos un criterio en `sin_info` → `revisar` (evita excluir pacientes por datos omitidos).
+  3. **Elegibilidad íntegra:** solo si las 3 inclusiones son `cumple` y las 4 exclusiones son `no_cumple` o `no_aplica` → `candidato`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**2. Cómo se validaron los casos límite**
+- **Negaciones clínicas:** Pruebas de sintaxis negativa (`"Sin insulina"`, `"No usa insulina"`, `"Test de embarazo negativo"`, `"No participa en otros estudios clínicos"`) para impedir falsos descartes (`NOTA-003`, `NOTA-032`).
+- **Fronteras numéricas y etarias:** Validación sobre límites inclusivos (`edad` 40–75, `HbA1c` 7,5 %–10,0 %, `VFG` < 30 mL/min) y la regla de embarazo (`no_aplica` en hombres o `edad > 50`, manteniendo evaluación activa a los 50 años exactos como en `NOTA-028`).
+- **Ventanas temporales respecto al `2026-12-16`:** Cálculo exacto en meses para DM2 `< 12 meses` (`NOTA-020`, sept. 2026 = 3 meses → `no_cumple`), estudios previos `≤ 6 meses` vs `> 6 meses`, y diagnósticos sin fecha (`"en control regular"` → `sin_info` → `revisar`).
+- **Datos omitidos, abreviaciones y PII:** Auditoría automatizada sobre `NOTA-025` (CA4: sin HbA1c → `revisar`), `NOTA-028` (CA5: insulina glargina → `no_candidato`), las 10 notas con PII sintético (CA3) y validación con notas ambiguas/abreviadas en el *Sandbox* interactivo y celdas de prueba del notebook.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**3. Herramientas de IA utilizadas y correcciones manuales**
+- **Herramientas de IA usadas:** Asistencia con **Google AI Studio / Gemini** para acelerar el prototipado inicial del motor de reglas en Python/TypeScript, la estructura visual del notebook `Problema_3.ipynb` con gráficos, la interfaz web React y la documentación técnica.
+- **Qué se corrigió y validó manualmente:**
+  - **Calibración de reglas y fronteras:** Se ajustó el umbral etario de embarazo (`edad > 50` en lugar de `>= 50` para `NOTA-028`) y la aritmética exacta de meses respecto a `2026-12-16`.
+  - **Corrección de métricas del baseline (`Regla Simple`):** Se ejecutó validación directa contra `etiquetas.csv`, corrigiendo la exactitud real del baseline a `14/30 (46,7 %)` frente al `30/30 (100,0 %)` del asistente.
+  - **Auditoría de privacidad, avisos y branding (CA3 / CA6):** Se impuso la ejecución del escudo PII *antes* de extraer citas literales, se verificó el máximo real de palabras por aviso (`37 palabras` / límite `60`) y se integró manualmente el logo de UC CHRISTUS junto a los catálogos DEIS N°231.
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ---
 
 ## Evaluación Comparativa y Métricas (R8 · CA1)
